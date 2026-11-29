@@ -48,7 +48,7 @@ Mis resultados, hallazgos y razonamientos se irán añadiendo en los apartados s
 | Escenario | Estado | Write-up |
 |---|---|---|
 | 1. Defacement web | Completado | Hecho |
-| 2. Ransomware | Pendiente | — |
+| 2. Ransomware | Completado | Hecho |
 
 ## 5. Estructura de esta carpeta (prevista)
 
