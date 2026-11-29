@@ -7,7 +7,7 @@ Panel 2. Events by Sourcetype -> Distribución de eventos entre XmlWinEventLog, 
 Panel 3. Events by EventCode -> Distribución de los principales EventCode de Sysmon.\
 Panel 4. Activity by User -> Actividad registrada por usuario en el equipo afectado.\
 Panel 5. Key Events Timeline -> Tabla cronológica con los eventos más relevantes del incidente.\
-Panel 6. Affected Host Activity -> Resumen de actividad del equipo we8105desk, incluyendo volumen de eventos y periodo observado.\
+Panel 6. Affected Host Activity -> Resumen de actividad del equipo we8105desk, incluyendo volumen de eventos y periodo observado.
 
 ## 5. Infection & Execution Analysis
 Panel 1. Initial Infection Artifact -> Eventos relacionados con Miranda_Tate_unveiled.dotm y su apertura.\
@@ -15,7 +15,7 @@ Panel 2. Process Execution Chain -> Cadena de procesos desde Microsoft Word hast
 Panel 3. Suspicious Command Lines -> Comandos ejecutados por cmd.exe, wscript.exe y otros procesos relevantes.\
 Panel 4. Script Execution Activity -> Actividad asociada al script 20429.vbs y otros scripts identificados.\
 Panel 5. Registry Modifications -> Cambios relevantes en el registro de Windows relacionados con el incidente.\
-Panel 6. Suspicious File and Process Activity -> Archivos temporales y procesos adicionales relacionados con la ejecución.\
+Panel 6. Suspicious File and Process Activity -> Archivos temporales y procesos adicionales relacionados con la ejecución.
 
 ## 6. Communications & Ransomware Impact
 Panel 1. DNS Queries -> Dominios consultados por el equipo durante el incidente.\
@@ -23,4 +23,4 @@ Panel 2. Network Connections -> Conexiones de red del equipo, agrupadas por IP y
 Panel 3. HTTP Activity -> Peticiones HTTP y dominios relacionados con la actividad del ransomware.\
 Panel 4. File Encryption Activity -> Actividad de creación o modificación de archivos relacionada con el cifrado y sus extensiones.\
 Panel 5. Shared Resources Impact -> Actividad sobre recursos compartidos afectados por el ransomware.\
-Panel 6. Ransom Note & Payment Information -> Evidencias de la nota de rescate, instrucciones de pago y cantidad solicitada.\
+Panel 6. Ransom Note & Payment Information -> Evidencias de la nota de rescate, instrucciones de pago y cantidad solicitada.
