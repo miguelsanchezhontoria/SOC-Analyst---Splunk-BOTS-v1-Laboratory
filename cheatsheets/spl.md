@@ -111,16 +111,3 @@ Chuleta de los comandos de Splunk (SPL) utilizados en el laboratorio.
 | `we1149srv` | Servidor web (IIS/Joomla) comprometido | 1 |
 | `we8105desk` | Estación de Bob Smith, infectada por ransomware. IP 192.168.250.100 | 2 |
 | `we9041srv` | Servidor con el recurso compartido `\\*\fileshare` afectado | 2 |
-
-### Campos de `WinRegistry`
-
-| Campo | Qué contiene |
-|---|---|
-| `process_image` | Proceso que realiza el cambio |
-| `pid` | Identificador de ese proceso |
-| `registry_type` | Operación: `CreateKey`, `SetValue`, `DeleteKey`... |
-| `key_path` | Clave afectada |
-| `data_type` / `data` | Tipo y valor escrito (p. ej. la ruta del ejecutable que se lanzará al iniciar sesión) |
-| `event_status` | Resultado de la operación |
-
-
