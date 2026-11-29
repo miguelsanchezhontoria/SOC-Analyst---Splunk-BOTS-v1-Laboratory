@@ -1,0 +1,219 @@
+{
+  "visualizations": {
+    "viz_xceNdhXh": {
+      "type": "splunk.bar",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_bdYN02tw"
+      }
+    },
+    "viz_na6cpmqd": {
+      "type": "splunk.table",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_4ZuwJkgb"
+      }
+    },
+    "viz_4DPgWZ3N": {
+      "type": "splunk.bar",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_oqNZ9Qa3"
+      }
+    },
+    "viz_OczhfpFS": {
+      "type": "splunk.bar",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_5zWMz9Sh"
+      }
+    },
+    "viz_dfKdqmrV": {
+      "type": "splunk.singlevalue",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_QUlRqCZK"
+      }
+    },
+    "viz_ADbdGRWa": {
+      "type": "splunk.bar",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_2aaxLBJN"
+      }
+    }
+  },
+  "dataSources": {
+    "ds_bdYN02tw": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv1 earliest=0 host=\"we8105desk\" sourcetype=XmlWinEventLog EventCode=3\n| stats count by DestinationIp DestinationPort\n| sort - count"
+      },
+      "name": "Search_3"
+    },
+    "ds_4ZuwJkgb": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv1 earliest=0\n(\"cerberhhyed5frqa.xmfir0.win\" OR \"CERBER\" OR \"DECRYPT\")\n| table _time host sourcetype EventCode Image CommandLine TargetFilename\n| sort 0 _time"
+      },
+      "name": "Search_6"
+    },
+    "ds_oqNZ9Qa3": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv1 earliest=0 sourcetype=stream:dns\n| head 20"
+      },
+      "name": "Search_1"
+    },
+    "ds_5zWMz9Sh": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv1 earliest=0 sourcetype=stream:http\n| head 20"
+      },
+      "name": "Search_2"
+    },
+    "ds_McAUbukQ": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv1 earliest=0 host=\"we9041srv\" sourcetype=WinEventLog EventCode=5145\nSource_Address=\"192.168.250.100\"\n| stats dc(Relative_Target_Name) as archivos_accedidos by Share_Name\n| sort - archivos_accedidos"
+      },
+      "name": "Search_4"
+    },
+    "ds_QUlRqCZK": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv1 earliest=0 host=\"we8105desk\" sourcetype=WinEventLog\n| stats count by EventCode\n| sort - count"
+      },
+      "name": "Search_5"
+    },
+    "ds_2aaxLBJN": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv1 earliest=0 host=\"we9041srv\" sourcetype=WinEventLog EventCode=5145\nSource_Address=\"192.168.250.100\"\n| stats dc(Relative_Target_Name) as archivos_accedidos by Share_Name\n| sort - archivos_accedidos"
+      },
+      "name": "Search_7"
+    }
+  },
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {
+            "latest": "$global_time.latest$",
+            "earliest": "$global_time.earliest$"
+          }
+        }
+      },
+      "ds.spl2": {
+        "options": {
+          "queryParameters": {
+            "latest": "$global_time.latest$",
+            "earliest": "$global_time.earliest$"
+          }
+        }
+      }
+    },
+    "visualizations": {
+      "global": {
+        "showProgressBar": true
+      }
+    }
+  },
+  "inputs": {
+    "input_global_trp": {
+      "type": "input.timerange",
+      "options": {
+        "token": "global_time",
+        "defaultValue": "-24h@h,now"
+      },
+      "title": "Global Time Range"
+    }
+  },
+  "layout": {
+    "options": {},
+    "globalInputs": [
+      "input_global_trp"
+    ],
+    "tabs": {
+      "items": [
+        {
+          "layoutId": "layout_1",
+          "label": "New tab"
+        }
+      ]
+    },
+    "layoutDefinitions": {
+      "layout_1": {
+        "type": "grid",
+        "structure": [
+          {
+            "item": "viz_na6cpmqd",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 400,
+              "w": 1440,
+              "h": 400
+            }
+          },
+          {
+            "item": "viz_xceNdhXh",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 0,
+              "w": 1440,
+              "h": 400
+            }
+          },
+          {
+            "item": "viz_4DPgWZ3N",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 800,
+              "w": 1440,
+              "h": 400
+            }
+          },
+          {
+            "item": "viz_OczhfpFS",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 1200,
+              "w": 1440,
+              "h": 400
+            }
+          },
+          {
+            "item": "viz_dfKdqmrV",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 1600,
+              "w": 1440,
+              "h": 400
+            }
+          },
+          {
+            "item": "viz_ADbdGRWa",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 2000,
+              "w": 1440,
+              "h": 400
+            }
+          }
+        ],
+        "options": {
+          "width": 1440,
+          "height": 960
+        }
+      }
+    }
+  },
+  "description": "",
+  "title": "Dashboard6 - Communications & Ransomware Impact"
+}

@@ -1,0 +1,212 @@
+{
+  "visualizations": {
+    "viz_pEnC4oUL": {
+      "type": "splunk.table",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_2VbhVEym"
+      }
+    },
+    "viz_hsb7xyPm": {
+      "type": "splunk.table",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_scnvCslG"
+      }
+    },
+    "viz_QRotyP9z": {
+      "type": "splunk.table",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_2Ub1FxLe"
+      }
+    },
+    "viz_ZohRZ9RR": {
+      "type": "splunk.bar",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_L4Ie20eT"
+      }
+    },
+    "viz_wdQmvGKu": {
+      "type": "splunk.table",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_hXLZTFaN"
+      }
+    },
+    "viz_7vwwpbDn": {
+      "type": "splunk.table",
+      "options": {},
+      "dataSources": {
+        "primary": "ds_iOhe6Ykn"
+      }
+    }
+  },
+  "dataSources": {
+    "ds_2VbhVEym": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv1 earliest=0 host=\"we8105desk\" sourcetype=WinRegistry friendlyname\n| table _time host user object data\n| sort 0 _time"
+      },
+      "name": "Search_1"
+    },
+    "ds_scnvCslG": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv1 earliest=0 host=\"we8105desk\" sourcetype=XmlWinEventLog EventCode=1\n\"Miranda_Tate_unveiled.dotm\"\n| table _time Image CommandLine ParentImage ProcessId ParentProcessId\n| sort 0 _time"
+      },
+      "name": "Search_2"
+    },
+    "ds_2Ub1FxLe": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv1 earliest=0 host=\"we8105desk\" sourcetype=XmlWinEventLog EventCode=1\n(Image=\"*WINWORD.EXE\" OR Image=\"*cmd.exe\" OR Image=\"*wscript.exe\" OR Image=\"*splwow64.exe\")\n| table _time Image ParentImage ProcessId ParentProcessId CommandLine\n| sort 0 _time"
+      },
+      "name": "Search_3"
+    },
+    "ds_L4Ie20eT": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv1 earliest=0 host=\"we8105desk\" sourcetype=XmlWinEventLog EventCode=1\n(Image=\"*wscript.exe\" OR CommandLine=\"*.vbs*\")\n| table _time Image ParentImage CommandLine ProcessId ParentProcessId\n| sort 0 _time"
+      },
+      "name": "Search_4"
+    },
+    "ds_hXLZTFaN": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv1 earliest=0 host=\"we8105desk\" sourcetype=WinRegistry\n(\"osk.exe\" OR \"CurrentVersion\\\\Run\" OR \"Policies\\\\Explorer\\\\Run\")\n| table _time user object data\n| sort 0 _time"
+      },
+      "name": "Search_5"
+    },
+    "ds_iOhe6Ykn": {
+      "type": "ds.search",
+      "options": {
+        "query": "index=botsv1 earliest=0 host=\"we8105desk\"\n(\"20429.vbs\" OR \"121214.tmp\" OR \"mhtr.jpg\" OR \"osk.exe\")\n| table _time sourcetype EventCode Image TargetFilename CommandLine\n| sort 0 _time"
+      },
+      "name": "Search_6"
+    }
+  },
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {
+            "latest": "$global_time.latest$",
+            "earliest": "$global_time.earliest$"
+          }
+        }
+      },
+      "ds.spl2": {
+        "options": {
+          "queryParameters": {
+            "latest": "$global_time.latest$",
+            "earliest": "$global_time.earliest$"
+          }
+        }
+      }
+    },
+    "visualizations": {
+      "global": {
+        "showProgressBar": true
+      }
+    }
+  },
+  "inputs": {
+    "input_global_trp": {
+      "type": "input.timerange",
+      "options": {
+        "token": "global_time",
+        "defaultValue": "-24h@h,now"
+      },
+      "title": "Global Time Range"
+    }
+  },
+  "layout": {
+    "options": {},
+    "globalInputs": [
+      "input_global_trp"
+    ],
+    "tabs": {
+      "items": [
+        {
+          "layoutId": "layout_1",
+          "label": "New tab"
+        }
+      ]
+    },
+    "layoutDefinitions": {
+      "layout_1": {
+        "type": "grid",
+        "structure": [
+          {
+            "item": "viz_pEnC4oUL",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 0,
+              "w": 1440,
+              "h": 400
+            }
+          },
+          {
+            "item": "viz_hsb7xyPm",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 400,
+              "w": 1440,
+              "h": 400
+            }
+          },
+          {
+            "item": "viz_QRotyP9z",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 800,
+              "w": 1440,
+              "h": 400
+            }
+          },
+          {
+            "item": "viz_ZohRZ9RR",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 1200,
+              "w": 1440,
+              "h": 400
+            }
+          },
+          {
+            "item": "viz_wdQmvGKu",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 1600,
+              "w": 1440,
+              "h": 400
+            }
+          },
+          {
+            "item": "viz_7vwwpbDn",
+            "type": "block",
+            "position": {
+              "x": 0,
+              "y": 2000,
+              "w": 1440,
+              "h": 400
+            }
+          }
+        ],
+        "options": {
+          "width": 1440,
+          "height": 960
+        }
+      }
+    }
+  },
+  "description": "",
+  "title": "Dashboard5 - Infection & Execution Analysis"
+}

@@ -1,5 +1,5 @@
 ## Contexto
-Cada dashboard cuenta con su código en formato JSON como una imagen para poder verlo de manera más visual. Cada uno de estos archivos están en esta carpeta (en total son 6, dos por dashboard). Los paneles más comunes son tablas, gráficos de barras y gráficos circulares, aunque hay otros formatos también. Al incluir esta carpeta se pretende tener un apoyo más "sencillo" para poder comprender el escenario desde otro punto de vista.
+Cada dashboard cuenta con su código en formato JSON como una imagen para poder verlo de manera más visual. Cada uno de estos archivos están en esta carpeta (en total son 6, dos por dashboard, los de este escenario son los 1, 2 y 3). Los paneles más comunes son tablas, gráficos de barras y gráficos circulares, aunque hay otros formatos también. Al incluir esta carpeta se pretende tener un apoyo más "sencillo" para poder comprender el escenario desde otro punto de vista.
 
 ## 1. Web Attack Overview
 Panel 1. HTTP Requests Over Time -> Muestra la evolución temporal de las peticiones HTTP.\
