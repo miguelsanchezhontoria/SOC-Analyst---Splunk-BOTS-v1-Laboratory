@@ -39,7 +39,7 @@ Mis resultados, hallazgos y razonamientos se irán añadiendo en los apartados s
 
 ## 3. Metodología
 
-- Cada escenario se estructura seguiendo relativamente la **Cyber Kill Chain**.
+- Cada escenario se estructura siguiendo relativamente la **Cyber Kill Chain**.
 - Cada hallazgo se documenta con su pregunta, razonamiento, consulta SPL, evidencia y conclusión.
 - Las consultas reutilizables se guardan en la carpeta spl, las detecciones propias en detections y los paneles visuales en dashboards.
 

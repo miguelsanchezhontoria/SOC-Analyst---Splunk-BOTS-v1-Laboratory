@@ -4,7 +4,7 @@ Portfolio - Ciberseguridad - Blue Team: Desarrollo de un laboratorio práctico d
 ## Presentación
 Splunk BOTS v1 es un conjunto de datos de seguridad realista y de código abierto creado por Splunk para entrenar a profesionales, investigadores y estudiantes en la búsqueda de amenazas (threat hunting) y análisis de incidentes. Este laboratorio tiene como finalidad el adquirir experiencia en seguridad defensiva usando una herramienta real.
 
-Las habilidades adquiridas con este laboratorio son: SPL - Search Processing Language, lenguaje de consulta propio de Splunk -, análisis de logs de Windows, Sysmon, Suricata y tráfico de red, reconstrucción de incidentes con Kill Chain, mapeo a MITRE ATT&CK, escritura de detecciones y dashboards.
+Durante este laboratorio se ha trabajado: SPL - Search Processing Language, lenguaje de consulta propio de Splunk -, análisis de logs de Windows, Sysmon, Suricata y tráfico de red, reconstrucción de incidentes con Kill Chain, escritura de detecciones y dashboards.
 
 ## Objetivos
 Configuración del entorno según la guía oficial de Splunk BOTS v1 disponible en el repositorio de GitHub, resolver los escenarios de BOTS v1, reconstruir cada ataque con su timeline, escribir detecciones propias a partir de lo encontrado y documentar el proceso con dashboards.
@@ -20,7 +20,7 @@ Configuración del entorno según la guía oficial de Splunk BOTS v1 disponible 
 │   ├── detections -> reglas/alertas descubiertas\
 │   └── dashboards -> paneles visuales en formato XML/JSON\
 ├── cheatsheets -> chuletas sobre SPL, Windows Event IDs y Sysmon\
-└── lab-setup -> carpeta con el documento en el que se explica la instalación y configuración del laboratorio\
+└── lab-setup -> carpeta con el documento en el que se explica la instalación y configuración del laboratorio
 
 ## Licencias
 - **Código** -> licencia MIT, ver LICENSE.
