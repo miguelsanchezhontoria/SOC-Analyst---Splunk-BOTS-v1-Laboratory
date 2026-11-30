@@ -117,9 +117,6 @@ No se asigna una técnica específica en esta versión. El acceso masivo a un re
 
 ## HUNT-001 – Ransomware Impact and Ransom Note Artifacts
 
-### Tipo
-Búsqueda de threat hunting / investigación retrospectiva. No se presenta como una detección de cifrado confirmado.
-
 ### Descripción
 Busca indicadores relacionados con el impacto de ransomware, incluyendo archivos con extensiones sospechosas, notas de rescate y procesos asociados a su apertura o ejecución.
 

@@ -140,9 +140,6 @@ No se asigna una técnica específica en esta versión. La ejecución de un proc
 
 ## HUNT-001 – Suspicious Defacement Resource Retrieval
 
-### Tipo
-Búsqueda de threat hunting / investigación retrospectiva. No se presenta como una detección de defacement completado.
-
 ### Descripción
 Busca solicitudes HTTP realizadas desde un servidor web hacia recursos externos que puedan estar relacionados con una modificación no autorizada del contenido del sitio.
 
