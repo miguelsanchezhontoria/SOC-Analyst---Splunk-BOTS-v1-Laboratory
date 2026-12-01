@@ -35,13 +35,7 @@ Registra la creación de un proceso. Permite saber qué ejecutable se inició, c
 
 **Aplicación en el escenario 1:** permitió identificar la ejecución de `3791.exe` en `we1149srv`, lanzado por `cmd.exe` bajo la cuenta `NT AUTHORITY\IUSR`. Esta cuenta es la que IIS utiliza para el acceso anónimo, lo que sitúa el origen de la ejecución en el servidor web. Además, el campo `Hashes` proporcionó los indicadores de compromiso del archivo.
 
-**Aplicación en el escenario 2:** fue la base de la reconstrucción del ataque en `we8105desk`:
-
-- Cadena inicial, confirmada por la coincidencia de `ProcessId` y `ParentProcessId`: `WINWORD.EXE` (PID 3756) → `cmd.exe` (PID 3884) → `wscript.exe` (PID 3968), que ejecuta `20429.vbs`.
-- La línea de comandos de Word (`WINWORD.EXE /n /f "D:\Miranda_Tate_unveiled.dotm"`) mostró qué documento abrió, desde qué unidad y que lo lanzó `explorer.exe` bajo `bob.smith`.
-- Los hijos de `wscript.exe` revelaron `cmd.exe /C START` ejecutando `121214.tmp`, que a su vez lanzó `osk.exe` desde una carpeta con nombre de GUID en `AppData\Roaming`.
-- Las líneas de comandos de `osk.exe` mostraron `wmic shadowcopy delete`, `vssadmin delete shadows /all /quiet` y `bcdedit`, además de la apertura de la nota de rescate y el autoborrado con `taskkill` y `del`.
-- El campo `Hashes` de `121214.tmp` y `osk.exe` dio el mismo SHA256, lo que indica que son el mismo binario.
+**Aplicación en el escenario 2:** fue la base de la reconstrucción del ataque en `we8105desk`-
 
 ## Event ID 2: File Creation Time Changed
 
@@ -104,6 +98,8 @@ Registra la creación de archivos. Permitiría saber qué ficheros crea un proce
 |---|---|
 | `Image` | Proceso que crea el archivo |
 | `TargetFilename` | Ruta y nombre del archivo creado |
+
+**Aplicación en el escenario 1:** no se utilizó.
 
 **Aplicación en el escenario 2:** se buscó para `osk.exe` en `we8105desk` con la intención de identificar los archivos cifrados y la nota de rescate. **No devolvió ningún evento.** Se documentó como limitación y no como prueba de que no se crearan archivos; el impacto se estudió desde el servidor de recursos compartidos (ver [`windows-event-ids.md`](windows-event-ids.md), eventos 5140 y 5145).
 
@@ -202,8 +198,3 @@ Para aislar el SHA256 se puede usar `rex` y comparar varios ejecutables a la vez
 
 - Si dos archivos con nombres distintos tienen el mismo SHA256, son el mismo binario. Así se vio que `121214.tmp` era la copia inicial del malware y `osk.exe` el mismo contenido ejecutado desde otra ruta.
 - Las cifras de detección corresponden al momento de la consulta y pueden variar.
-
-## Sobre el registro de Windows
-
-En este laboratorio los cambios en el registro no se consultaron como eventos de Sysmon, sino a través del sourcetype `WinRegistry`, que incluye el proceso que hace el cambio, la operación, la clave y el valor. Sus campos están en [`spl.md`](spl.md).
-

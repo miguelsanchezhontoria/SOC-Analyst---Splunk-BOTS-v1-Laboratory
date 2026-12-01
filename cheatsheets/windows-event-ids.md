@@ -4,23 +4,6 @@ Chuleta de los identificadores de eventos nativos de Windows. Se rellena a medid
 
 > **Estado:** el escenario 1 (defacement web) se resolvió solo con eventos de **Sysmon**. El escenario 2 ([`writeup2-Ransomware.pdf`](../botsv1/writeups/writeup2-Ransomware.pdf)) es el primero que utiliza eventos nativos de Windows (4624, 4688, 5140 y 5145), tomados del sourcetype `WinEventLog`.
 
-## Sysmon frente a eventos nativos de Windows
-
-En los dos escenarios se trabajó con registros Sysmon almacenados en el origen `XmlWinEventLog`. Los códigos identificados fueron:
-
-| ID | Evento | Esc. |
-|---:|---|:---:|
-| 1 | Process Creation | 1, 2 |
-| 2 | File Creation Time Changed | 2 |
-| 3 | Network Connection | 1, 2 |
-| 5 | Process Terminated | 1 |
-| 7 | Image Loaded | 1 |
-| 11 | File Create (sin resultados para `osk.exe`) | 2 |
-
-Estos identificadores pertenecen a **Sysmon**, no a los registros nativos *Security*, *System* o *Application*. **Los mismos números pueden significar cosas distintas en cada canal**, así que conviene confirmar siempre de qué fuente procede el evento antes de interpretarlo. Los detalles de Sysmon están en [`sysmon.md`](sysmon.md).
-
-Los eventos nativos de Windows se consultan en el sourcetype `WinEventLog`, distinto de `XmlWinEventLog`.
-
 ## IDs nativos documentados
 
 | ID | Canal | Qué significa | Por qué importa a un analista | Visto en |
@@ -65,14 +48,6 @@ Campos del 5145 utilizados:
 ### Event ID 4624: inicio de sesión
 
 **Aplicación en el escenario 2:** aparecieron 42 eventos en `we9041srv` en el mismo intervalo que los accesos al recurso compartido. Se anotaron como contexto y no se analizaron en detalle.
-
-## Referencia general (aún sin verificar en el dataset)
-
-Equivalencias habituales entre eventos nativos y de Sysmon. Se mantienen aquí hasta comprobar si el dataset los contiene.
-
-| ID nativo | Canal | Qué significa | Equivalente aproximado en Sysmon |
-|---:|---|---|---|
-| 4625 | Security | Inicio de sesión fallido | — |
 
 ## Cómo saber qué IDs existen realmente
 

@@ -11,7 +11,7 @@ Este documento recoge las detecciones y búsquedas de threat hunting desarrollad
 | DET-003 | Suspicious Joomla Admin Activity | Splunk Stream HTTP | Detección de actividad administrativa sospechosa | No asignada: el envío de un payload no demuestra su ejecución |
 | DET-004 | Suspicious Executable Transfer to Web Server | Suricata | Detección de transferencia | T1105 – Ingress Tool Transfer |
 | DET-005 | Suspicious Process Execution from Web Directory | Sysmon | Detección de ejecución sospechosa | No asignada: la ruta por sí sola no permite determinar una técnica ATT&CK concreta |
-| HUNT-001 | Suspicious Defacement Resource Retrieval | Splunk Stream HTTP / Suricata / FortiGate | Búsqueda de threat hunting | No asignada: la actividad es compatible con un intento de defacement, no con un defacement confirmado |
+| HUNT-001 | Suspicious Defacement Resource Retrieval | Splunk Stream HTTP / Suricata / FortiGate | Búsqueda de threat hunting | T1491 - Actividad compatible con intento de Defacement (falta de confirmación) |
 
 ---
 
@@ -160,7 +160,7 @@ Los eventos de Stream HTTP mostraban `bytes_out=0`, `response_time=0` y `cancele
 La revisión de IIS no permitió corroborar que el contenido modificado llegara a servirse a los visitantes.
 
 ### MITRE ATT&CK
-No se asigna una técnica específica. La actividad investigada es compatible con un intento de defacement, pero no se ha confirmado que la página fuera modificada y servida públicamente.
+T1491 La actividad investigada es compatible con un intento de defacement, pese a que no se ha confirmado que la página fuera modificada y servida públicamente se le asocia esta técnica.
 
 ### Conclusión de la investigación
 Se confirma que el servidor realizó solicitudes relacionadas con la imagen y que existen registros adicionales de Suricata y FortiGate sobre la comunicación. Sin embargo, no se ha podido confirmar que la imagen llegara a mostrarse públicamente. Por ello, esta búsqueda se mantiene como una consulta de threat hunting y no como una alerta de defacement confirmado.
